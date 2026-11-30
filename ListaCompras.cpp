@@ -1,5 +1,5 @@
-#include <stdio.h>   
-#include <iostream>   
+#include <stdio.h>
+#include <iostream>
 #include "ListaCompras.h"
 
 static int contem(vector<int> &produtosCliente, int produto) {
@@ -8,9 +8,9 @@ static int contem(vector<int> &produtosCliente, int produto) {
 
     for (j = 0; j < total; j++) {
         if (produtosCliente[j] == produto)
-            return 1; 
+            return 1;
     }
-    return 0;        
+    return 0;
 }
 
 static int lerLinha(FILE *arquivo, char *cliente, char *produto, char *nome) {
@@ -32,57 +32,45 @@ static int lerLinha(FILE *arquivo, char *cliente, char *produto, char *nome) {
 
 int lerDados(char *caminhoArquivo, ListaCompras &lista) {
     FILE *arquivo;
-    char cliente[20];     
-    char produto[20];     
-    char nome[200];     
-    char cabecalho[300];  
+    char cliente[20];
+    char produto[20];
+    char nome[200];
+    char cabecalho[300];
     int c, p;
 
-    
     lista.matrizCompras = NULL;
 
-   
     arquivo = fopen(caminhoArquivo, "r");
     if (arquivo == NULL)
         return 0;
 
-    
     fgets(cabecalho, sizeof(cabecalho), arquivo);
 
-    
     while (lerLinha(arquivo, cliente, produto, nome) == 1) {
-
-        
         if (lista.mapCliente.find(cliente) == lista.mapCliente.end()) {
-            
             lista.mapCliente[cliente] = lista.clientes.size();
-            lista.clientes.push_back(cliente);  
+            lista.clientes.push_back(cliente);
 
-            
             lista.prodClientes.push_back({});
         }
 
-        
         if (lista.mapProduto.find(produto) == lista.mapProduto.end()) {
             lista.mapProduto[produto] = lista.produtos.size();
             lista.produtos.push_back(nome);
         }
     }
-    fclose(arquivo);   
+    fclose(arquivo);
 
-   
     arquivo = fopen(caminhoArquivo, "r");
     if (arquivo == NULL)
         return 0;
 
-    fgets(cabecalho, sizeof(cabecalho), arquivo);  
+    fgets(cabecalho, sizeof(cabecalho), arquivo);
 
     while (lerLinha(arquivo, cliente, produto, nome) == 1) {
-        
         c = lista.mapCliente[cliente];
         p = lista.mapProduto[produto];
 
-        
         if (contem(lista.prodClientes[c], p) == 0)
             lista.prodClientes[c].push_back(p);
     }
@@ -91,7 +79,6 @@ int lerDados(char *caminhoArquivo, ListaCompras &lista) {
     return 1;
 }
 
-
 int buscarCliente(ListaCompras &lista, string codigo) {
     if (lista.mapCliente.find(codigo) != lista.mapCliente.end())
         return lista.mapCliente[codigo];
@@ -99,15 +86,13 @@ int buscarCliente(ListaCompras &lista, string codigo) {
     return -1;
 }
 
-
 void imprimirCompras(ListaCompras &lista, int i) {
     int j, p;
-    int total = lista.prodClientes[i].size();   
+    int total = lista.prodClientes[i].size();
 
     cout << "Cliente " << i << " (codigo " << lista.clientes[i] << ") comprou "
          << total << " produto(s):" << endl;
 
-    
     for (j = 0; j < total; j++) {
         p = lista.prodClientes[i][j];
         cout << "   - " << lista.produtos[p] << endl;

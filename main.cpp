@@ -226,7 +226,7 @@ static double medirAlgoritmo(ListaCompras &lista, int algoritmo, int repeticoes)
 
 static void testarDesempenho(ListaCompras &lista, int argc, char *argv[]) {
     int n = lista.clientes.size();
-    int algoritmo, a, primeiro, ultimo, maisRapido;
+    int algoritmo, a, primeiro, ultimo;
     const int REPETICOES = 5;
     char texto[50];
     double tempo[4];
@@ -267,7 +267,6 @@ static void testarDesempenho(ListaCompras &lista, int argc, char *argv[]) {
 
     cout << fixed << setprecision(6);
 
-    maisRapido = primeiro;
     for (a = primeiro; a <= ultimo; a++) {
         tempo[a] = medirAlgoritmo(lista, a, REPETICOES);
 

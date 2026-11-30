@@ -55,8 +55,8 @@ sistema dados/dados_venda_cluster_0.csv 5
   similaridade vem da matriz CSR.
 - `4`: A4 e A5. Mede o tempo de resposta do cálculo da similaridade. Depois vem o
   algoritmo: `1` padrão (com transposta), `2` adaptado (sem transposta, aproveitando a
-  simetria) ou `3` CSR. Sem número, o programa pergunta (ENTER roda os três, aponta o
-  mais rápido e confere se o padrão e o adaptado dão o mesmo resultado).
+  simetria) ou `3` CSR. Sem número, o programa pergunta (ENTER roda os três e confere
+  se o padrão e o adaptado dão o mesmo resultado).
 - `5`: A5. Compara a matriz densa com a CSR: mostra quantos elementos cada matriz
   guarda, o tempo médio de cada versão e se os resultados são iguais.
 
@@ -91,7 +91,7 @@ pip install pybind11 setuptools wheel
 python setup.py build_ext --inplace
 ```
 
-Isso cria o módulo (no Windows, um arquivo `sistema_recomendacao.cp313-win_amd64.pyd`, com
+Isso cria o módulo (no Windows, um arquivo `sistema_recomendacao.cp311-win_amd64.pyd`, com
 o número variando conforme a versão do Python). Se der erro de compilador, abra o
 "x64 Native Tools Command Prompt for Visual Studio" ou o "Developer PowerShell for Visual
 Studio" e rode os comandos de lá.
@@ -124,6 +124,6 @@ python leitura_e_execucao.py
   passam de 1 GB.
 - A matriz de compras é bem esparsa: nos clusters testados, menos de 5% dos elementos
   são diferentes de zero, então a CSR economiza bastante memória nela. Já as matrizes de
-  interseções e de similaridade ficam bem preenchidas, porque nos clusters testados
+  interseções e de similaridade ficam bem preenchidas, porque, na maioria dos clusters,
   todo par de clientes tem pelo menos um produto em comum. Nelas o ganho da CSR é
   principalmente de tempo, e a vantagem cresce com o tamanho do cluster.

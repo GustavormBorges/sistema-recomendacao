@@ -210,21 +210,10 @@ def testar_desempenho(argumentos):
     print(f"Repeticoes: {REPETICOES}")
     print()
 
-    mais_rapido = primeiro
-    menor_tempo = -1.0
-
     for a in range(primeiro, ultimo + 1):
         tempo = medir_algoritmo(a)
 
         print(f"Algoritmo {a} - {nomes[a]}: {tempo:.6f} segundos")
-
-        if menor_tempo < 0 or tempo < menor_tempo:
-            menor_tempo = tempo
-            mais_rapido = a
-
-    if algoritmo == 0:
-        print()
-        print(f"Mais rapido: algoritmo {mais_rapido} - {nomes[mais_rapido]}")
 
 
 def main():

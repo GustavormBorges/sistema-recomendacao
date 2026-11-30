@@ -14,6 +14,12 @@ static void carregar(vector<string> clientes, vector<string> produtos, vector<ve
 
     liberarMatrizCompras(lista);
 
+    lista.mapCliente.clear();
+    lista.mapProduto.clear();
+    lista.matrizSimilaridadeCSR.values.clear();
+    lista.matrizSimilaridadeCSR.col_index.clear();
+    lista.matrizSimilaridadeCSR.row_ptr.clear();
+
     lista.clientes = clientes;
     lista.produtos = produtos;
     lista.prodClientes = compras;
