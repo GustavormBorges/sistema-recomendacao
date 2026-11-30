@@ -12,7 +12,6 @@ cod_produto = {}
 compras = []
 
 
-# A1 em Python: le o CSV e guarda clientes, produtos e as compras de cada cliente
 def ler_dados(caminho):
     arquivo = open(caminho, "r")
     arquivo.readline()
