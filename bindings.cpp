@@ -5,11 +5,9 @@
 #include "Similaridade.h"
 #include "Recomendacao.h"
 
-namespace py = pybind11;
+ListaCompras lista;
 
-static ListaCompras lista;
-
-static void carregar(vector<string> clientes, vector<string> produtos, vector<vector<int> > compras) {
+void carregar(vector<string> clientes, vector<string> produtos, vector<vector<int> > compras) {
     int i;
 
     liberarMatrizCompras(lista);
@@ -34,7 +32,7 @@ static void carregar(vector<string> clientes, vector<string> produtos, vector<ve
     criarMatrizCSR(lista);
 }
 
-static void calcular_similaridade(int algoritmo) {
+void calcular_similaridade(int algoritmo) {
     int n = lista.clientes.size();
 
     if (algoritmo == 3) {
@@ -45,7 +43,7 @@ static void calcular_similaridade(int algoritmo) {
     }
 }
 
-static double similaridade(int i, int j) {
+double similaridade(int i, int j) {
     int n = lista.clientes.size();
 
     if ((int)lista.matrizSimilaridadeCSR.row_ptr.size() != n + 1)
@@ -54,7 +52,7 @@ static double similaridade(int i, int j) {
     return similaridadeCSR(lista, i, j);
 }
 
-static vector<tuple<int, double> > recomendar_produtos(int cliente_id, int k) {
+vector<tuple<int, double> > recomendar_produtos(int cliente_id, int k) {
     int r;
     vector<item> recomendados = recomendar(lista, cliente_id, k);
     vector<tuple<int, double> > resultado;
@@ -65,14 +63,14 @@ static vector<tuple<int, double> > recomendar_produtos(int cliente_id, int k) {
     return resultado;
 }
 
-static void liberar() {
+void liberar() {
     liberarMatrizCompras(lista);
 }
 
 PYBIND11_MODULE(sistema_recomendacao, m) {
-    m.def("carregar", &carregar, py::arg("clientes"), py::arg("produtos"), py::arg("compras"));
-    m.def("calcular_similaridade", &calcular_similaridade, py::arg("algoritmo"));
-    m.def("similaridade", &similaridade, py::arg("i"), py::arg("j"));
-    m.def("recomendar_produtos", &recomendar_produtos, py::arg("cliente_id"), py::arg("k"));
+    m.def("carregar", &carregar);
+    m.def("calcular_similaridade", &calcular_similaridade);
+    m.def("similaridade", &similaridade);
+    m.def("recomendar_produtos", &recomendar_produtos);
     m.def("liberar", &liberar);
 }

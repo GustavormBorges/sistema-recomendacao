@@ -6,7 +6,7 @@
 
 using namespace std;
 
-static int compararSimilaridadesCSR(double **S1, ListaCompras &lista, int n) {
+int compararSimilaridadesCSR(double **S1, ListaCompras &lista, int n) {
     int i, j;
     double diferenca;
 

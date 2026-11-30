@@ -2,7 +2,7 @@
 #include <iostream>
 #include "ListaCompras.h"
 
-static int contem(vector<int> &produtosCliente, int produto) {
+int contem(vector<int> &produtosCliente, int produto) {
     int j;
     int total = produtosCliente.size();
 
@@ -13,7 +13,7 @@ static int contem(vector<int> &produtosCliente, int produto) {
     return 0;
 }
 
-static int lerLinha(FILE *arquivo, char *cliente, char *produto, char *nome) {
+int lerLinha(FILE *arquivo, char *cliente, char *produto, char *nome) {
     char linha[300];
     char data[20];
     int lidos;

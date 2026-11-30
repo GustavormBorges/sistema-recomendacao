@@ -198,11 +198,9 @@ def testar_desempenho(argumentos):
         print("Algoritmo invalido. Use 1, 2 ou 3.")
         return
 
-    primeiro = 1
-    ultimo = 3
+    algoritmos = [1, 2, 3]
     if algoritmo != 0:
-        primeiro = algoritmo
-        ultimo = algoritmo
+        algoritmos = [algoritmo]
 
     print("Tempo de resposta do calculo da similaridade")
     print(f"Clientes: {len(clientes)}")
@@ -210,7 +208,7 @@ def testar_desempenho(argumentos):
     print(f"Repeticoes: {REPETICOES}")
     print()
 
-    for a in range(primeiro, ultimo + 1):
+    for a in algoritmos:
         tempo = medir_algoritmo(a)
 
         print(f"Algoritmo {a} - {nomes[a]}: {tempo:.6f} segundos")

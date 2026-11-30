@@ -1,7 +1,7 @@
 #include <algorithm>
 #include "Recomendacao.h"
 
-static bool compararItens(const item &a, const item &b) {
+bool compararItens(const item &a, const item &b) {
     if (a.score != b.score)
         return a.score < b.score;
 
