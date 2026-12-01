@@ -223,11 +223,7 @@ def main():
         print("1 = mostrar clientes, 2 = cliente mais similar, 3 = recomendar, 4 = tempo")
         opcao = int(input("Opcao: "))
 
-    try:
-        ler_dados(caminho)
-    except FileNotFoundError:
-        print(f"Erro ao abrir o arquivo {caminho}")
-        return
+    ler_dados(caminho)
 
     sistema_recomendacao.carregar(clientes, produtos, compras)
 
