@@ -47,16 +47,16 @@ sistema dados/dados_venda_cluster_0.csv 5
 ```
 
 - `1`: A1. Depois vêm os códigos originais dos clientes. Sem códigos, o programa pergunta
-  um código (ENTER usa os 3 primeiros).
-- `2`: A2. Depois vem o índice do cliente. Sem índice, o programa pergunta (ENTER usa o
-  0). Usa a matriz densa.
+  um código (digitar `4` usa os 3 primeiros).
+- `2`: A2. Depois vem o índice do cliente. Sem índice, o programa pergunta (digitar `4`
+  usa o cliente 0). Usa a matriz densa.
 - `3`: A3. Depois vem o `k` (quantos produtos recomendar) e os códigos originais dos
-  clientes. O que faltar, o programa pergunta (ENTER usa os 3 primeiros clientes). A
-  similaridade vem da matriz CSR.
+  clientes. O que faltar, o programa pergunta (digitar `4` no código usa os 3 primeiros
+  clientes). A similaridade vem da matriz CSR.
 - `4`: A4 e A5. Mede o tempo de resposta do cálculo da similaridade. Depois vem o
   algoritmo: `1` padrão (com transposta), `2` adaptado (sem transposta, aproveitando a
-  simetria) ou `3` CSR. Sem número, o programa pergunta (ENTER roda os três e confere
-  se o padrão e o adaptado dão o mesmo resultado).
+  simetria), `3` CSR ou `4` todos. Sem número, o programa pergunta (`4` roda os três e
+  confere se o padrão e o adaptado dão o mesmo resultado).
 - `5`: A5. Compara a matriz densa com a CSR: mostra quantos elementos cada matriz
   guarda, o tempo médio de cada versão e se os resultados são iguais.
 
@@ -109,11 +109,11 @@ python leitura_e_execucao.py dados/dados_venda_cluster_0.csv 4 2
 python leitura_e_execucao.py
 ```
 
-- `1`: mostra a lista de compras de clientes (ENTER mostra os 3 primeiros).
-- `2`: mostra o cliente e o mais similar a ele (ENTER usa o cliente 0).
-- `3`: recomenda `k` produtos para clientes (ENTER usa os 3 primeiros).
+- `1`: mostra a lista de compras de clientes (`4` mostra os 3 primeiros).
+- `2`: mostra o cliente e o mais similar a ele (`4` usa o cliente 0).
+- `3`: recomenda `k` produtos para clientes (`4` usa os 3 primeiros).
 - `4`: mede o tempo médio (5 repetições) do cálculo da similaridade. O algoritmo pode ser
-  `1`, `2` ou `3`; sem número, o programa pergunta e ENTER roda os três.
+  `1`, `2`, `3` ou `4` (todos); sem número, o programa pergunta.
 
 ## Observações sobre os dados
 

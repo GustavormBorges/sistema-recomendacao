@@ -64,10 +64,10 @@ def testar_lista(argumentos):
             mostrar_cliente(codigo)
         return
 
-    codigo = input("Codigo do cliente (ENTER para ver os 3 primeiros): ")
+    codigo = input("Codigo do cliente (4 para ver os 3 primeiros): ")
     print()
 
-    if codigo == "":
+    if codigo == "4":
         for i in range(3):
             imprimir_compras(i)
     else:
@@ -81,10 +81,10 @@ def testar_similaridade(argumentos):
     if len(argumentos) > 0:
         i = int(argumentos[0])
     else:
-        texto = input("Indice do cliente (ENTER para o cliente 0): ")
+        texto = input("Indice do cliente (4 para o cliente 0): ")
         print()
 
-        if texto != "":
+        if texto != "4":
             i = int(texto)
 
     if i < 0 or i >= n:
@@ -150,7 +150,7 @@ def testar_recomendacao(argumentos):
 
     codigo = ""
     if len(argumentos) <= 1:
-        codigo = input("Codigo do cliente (ENTER para os 3 primeiros): ")
+        codigo = input("Codigo do cliente (4 para os 3 primeiros): ")
         print()
 
     print("Calculando a similaridade entre os clientes...")
@@ -160,7 +160,7 @@ def testar_recomendacao(argumentos):
     if len(argumentos) > 1:
         for codigo in argumentos[1:]:
             recomendar_por_codigo(codigo, k)
-    elif codigo == "":
+    elif codigo == "4":
         for i in range(3):
             mostrar_recomendacao(i, k)
     else:
@@ -186,19 +186,17 @@ def testar_desempenho(argumentos):
     if len(argumentos) > 0:
         algoritmo = int(argumentos[0])
     else:
-        texto = input("Algoritmo (1 = padrao, 2 = adaptado, 3 = CSR, ENTER = todos): ")
+        texto = input("Algoritmo (1 = padrao, 2 = adaptado, 3 = CSR, 4 = todos): ")
         print()
 
-        algoritmo = 0
-        if texto != "":
-            algoritmo = int(texto)
+        algoritmo = int(texto)
 
-    if algoritmo < 0 or algoritmo > 3:
-        print("Algoritmo invalido. Use 1, 2 ou 3.")
+    if algoritmo < 1 or algoritmo > 4:
+        print("Algoritmo invalido. Use 1, 2, 3 ou 4.")
         return
 
     algoritmos = [1, 2, 3]
-    if algoritmo != 0:
+    if algoritmo != 4:
         algoritmos = [algoritmo]
 
     print("Tempo de resposta do calculo da similaridade")

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <ctime>
 #include <iomanip>
 #include "ListaCompras.h"
@@ -10,22 +11,12 @@
 
 using namespace std;
 
-void perguntar(const char *pergunta, char *resposta, int tamanho) {
-    int i;
-
+void perguntar(const char *pergunta, char *resposta) {
     cout << pergunta;
     cout.flush();
 
-    resposta[0] = '\0';
-    if (fgets(resposta, tamanho, stdin) == NULL)
+    if (scanf("%49s", resposta) != 1)
         resposta[0] = '\0';
-
-    for (i = 0; resposta[i] != '\0'; i++) {
-        if (resposta[i] == '\n' || resposta[i] == '\r') {
-            resposta[i] = '\0';
-            break;
-        }
-    }
 }
 
 void mostrarCliente(ListaCompras &lista, char *codigo) {
@@ -47,10 +38,10 @@ void testarLista(ListaCompras &lista, int argc, char *argv[]) {
         return;
     }
 
-    perguntar("Codigo do cliente (ENTER para ver os 3 primeiros): ", codigo, 50);
+    perguntar("Codigo do cliente (4 para ver os 3 primeiros): ", codigo);
     cout << endl;
 
-    if (codigo[0] == '\0') {
+    if (strcmp(codigo, "4") == 0) {
         for (i = 0; i < 3 && i < (int)lista.clientes.size(); i++)
             imprimirCompras(lista, i);
     } else {
@@ -67,10 +58,10 @@ void testarSimilaridade(ListaCompras &lista, int argc, char *argv[]) {
     if (argc >= 4) {
         i = atoi(argv[3]);
     } else {
-        perguntar("Indice do cliente (ENTER para o cliente 0): ", texto, 50);
+        perguntar("Indice do cliente (4 para o cliente 0): ", texto);
         cout << endl;
 
-        if (texto[0] != '\0')
+        if (strcmp(texto, "4") != 0)
             i = atoi(texto);
     }
 
@@ -144,7 +135,7 @@ void testarRecomendacao(ListaCompras &lista, int argc, char *argv[]) {
     if (argc >= 4) {
         k = atoi(argv[3]);
     } else {
-        perguntar("Quantos produtos recomendar (k)? ", texto, 50);
+        perguntar("Quantos produtos recomendar (k)? ", texto);
         k = atoi(texto);
     }
 
@@ -155,7 +146,7 @@ void testarRecomendacao(ListaCompras &lista, int argc, char *argv[]) {
 
     codigo[0] = '\0';
     if (argc <= 4) {
-        perguntar("Codigo do cliente (ENTER para os 3 primeiros): ", codigo, 50);
+        perguntar("Codigo do cliente (4 para os 3 primeiros): ", codigo);
         cout << endl;
     }
 
@@ -165,7 +156,7 @@ void testarRecomendacao(ListaCompras &lista, int argc, char *argv[]) {
     if (argc > 4) {
         for (a = 4; a < argc; a++)
             recomendarPorCodigo(lista, argv[a], k);
-    } else if (codigo[0] == '\0') {
+    } else if (strcmp(codigo, "4") == 0) {
         for (i = 0; i < 3 && i < n; i++)
             mostrarRecomendacao(lista, i, k);
     } else {
@@ -236,22 +227,20 @@ void testarDesempenho(ListaCompras &lista, int argc, char *argv[]) {
     if (argc >= 4) {
         algoritmo = atoi(argv[3]);
     } else {
-        perguntar("Algoritmo (1 = padrao, 2 = adaptado, 3 = CSR, ENTER = todos): ", texto, 50);
+        perguntar("Algoritmo (1 = padrao, 2 = adaptado, 3 = CSR, 4 = todos): ", texto);
         cout << endl;
 
-        algoritmo = 0;
-        if (texto[0] != '\0')
-            algoritmo = atoi(texto);
+        algoritmo = atoi(texto);
     }
 
-    if (algoritmo < 0 || algoritmo > 3) {
-        cout << "Algoritmo invalido. Use 1, 2 ou 3." << endl;
+    if (algoritmo < 1 || algoritmo > 4) {
+        cout << "Algoritmo invalido. Use 1, 2, 3 ou 4." << endl;
         return;
     }
 
     primeiro = 1;
     ultimo = 3;
-    if (algoritmo != 0) {
+    if (algoritmo != 4) {
         primeiro = algoritmo;
         ultimo = algoritmo;
     }
@@ -274,7 +263,7 @@ void testarDesempenho(ListaCompras &lista, int argc, char *argv[]) {
              << ": " << tempo[a] << " segundos" << endl;
     }
 
-    if (algoritmo == 0) {
+    if (algoritmo == 4) {
         cout << endl << "Verificando os resultados do padrao e do adaptado..." << endl;
 
         S1 = calcularSimilaridade(lista, 1);
