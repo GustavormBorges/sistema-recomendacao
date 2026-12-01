@@ -5,6 +5,8 @@
 #include "Similaridade.h"
 #include "Recomendacao.h"
 
+namespace py = pybind11;
+
 ListaCompras lista;
 
 void carregar(vector<string> clientes, vector<string> produtos, vector<vector<int> > compras) {
@@ -68,9 +70,9 @@ void liberar() {
 }
 
 PYBIND11_MODULE(sistema_recomendacao, m) {
-    m.def("carregar", &carregar);
-    m.def("calcular_similaridade", &calcular_similaridade);
-    m.def("similaridade", &similaridade);
-    m.def("recomendar_produtos", &recomendar_produtos);
+    m.def("carregar", &carregar, py::arg("clientes"), py::arg("produtos"), py::arg("compras"));
+    m.def("calcular_similaridade", &calcular_similaridade, py::arg("algoritmo"));
+    m.def("similaridade", &similaridade, py::arg("i"), py::arg("j"));
+    m.def("recomendar_produtos", &recomendar_produtos, py::arg("cliente_id"), py::arg("k"));
     m.def("liberar", &liberar);
 }
